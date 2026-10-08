@@ -4,22 +4,31 @@
   ansible.builtin.include_vars:
     file: "{{ ansible_facts['distribution'] | replace(' ', '_') }}.yml"
 
-- name: Install shell tools and utilities
+- name: Install shell tools and utilities (Arch)
   become: true
-  ansible.builtin.zypper:
+  community.general.pacman:
     name: "{{ shell_packages_utility | reject('false') }}"
     state: present
-    disable_recommends: false
-  when: ansible_facts["distribution"] == "openSUSE Tumbleweed"
+    reason: explicit
+  when: ansible_facts["os_family"] == "Archlinux"
   tags: install
 
-- name: Install shell tools and utilities
+- name: Install shell tools and utilities (Debian)
   become: true
   ansible.builtin.apt:
     name: "{{ shell_packages_utility | reject('false') }}"
     state: present
     install_recommends: true
   when: ansible_facts["os_family"] == "Debian"
+  tags: install
+
+- name: Install shell tools and utilities (openSUSE)
+  become: true
+  ansible.builtin.zypper:
+    name: "{{ shell_packages_utility | reject('false') }}"
+    state: present
+    disable_recommends: false
+  when: ansible_facts["distribution"] == "openSUSE Tumbleweed"
   tags: install
 
 # Some Debian-based packages have renamed the main binary for... reasons.
@@ -89,6 +98,7 @@
     dest: "{{ (config_dir, 'git', 'conf.enabled', 'delta.gitconfig') | path_join }}"
     state: "{{ '/usr/bin/delta' is file | ternary('link', 'absent') }}"
     owner: "{{ user_id }}"
+  when: "'/usr/bin/delta' is file"
   tags:
     - delta
     - git
@@ -105,11 +115,14 @@
     - rust
 
 - name: Install Rust-based utilities
-  community.general.cargo:
-    name:
+  vars:
+    cargo_utilities:
       - vivid
+  community.general.cargo:
+    name: "{{ item }}"
     state: present
     path: "{{ local_prefix }}"
+  loop: "{{ cargo_utilities | reject('in', shell_packages_utility) }}"
   tags:
     - install
     - rust

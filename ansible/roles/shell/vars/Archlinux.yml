@@ -1,0 +1,26 @@
+shell_packages_utility:
+  - bat
+  - curl
+  - eza
+  - fd
+  - fzf
+  - fzy
+  - github-cli
+  - git-delta
+  - parallel
+  - jq
+  - keychain
+  - lf
+  - plocate
+  - ripgrep
+  - sed
+  - tree
+  - vivid
+
+shell_packages_zsh:
+  - zsh
+  - zsh-doc
+
+shell_packages_lua:
+  - lua51
+  - luajit

@@ -1,0 +1,23 @@
+# vim: ft=yaml.ansible
+
+- name: Purge and lock unwanted packages
+  become: true
+  vars:
+    purge_packages:
+      - "*-bash-completion"
+      - "plasma5-pk-updates"
+  block:
+    - name: Remove unwanted packages
+      ansible.builtin.command:
+        cmd: "/usr/bin/zypper --quiet --non-interactive --xmlout remove '{{ item }}'"
+      loop: "{{ purge_packages }}"
+      register: zypper_remove
+      changed_when: zypper_remove.rc == 0
+      ignore_errors: true
+
+    - name: Add package locks
+      ansible.builtin.command:
+        cmd: "/usr/bin/zypper --quiet --non-interactive --xmlout addlock '{{ item }}'"
+      loop: "{{ purge_packages }}"
+      register: zypper_addlock
+      changed_when: "'<locks' in zypper_addlock.stdout"

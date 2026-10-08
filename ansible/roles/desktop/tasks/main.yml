@@ -4,22 +4,30 @@
   ansible.builtin.include_vars:
     file: "{{ ansible_facts['distribution'] | replace(' ', '_') }}.yml"
 
-- name: Install desktop applications
+- name: Install desktop applications (Arch)
   become: true
-  ansible.builtin.zypper:
+  community.general.pacman:
     name: "{{ desktop_packages | reject('false') }}"
     state: present
-    disable_recommends: false
-  when: ansible_facts["distribution"] == "openSUSE Tumbleweed"
+  when: ansible_facts["os_family"] == "Archlinux"
   tags: install
 
-- name: Install desktop applications
+- name: Install desktop applications (Debian)
   become: true
   ansible.builtin.apt:
     name: "{{ desktop_packages | reject('false') }}"
     state: present
     install_recommends: true
   when: ansible_facts["os_family"] == "Debian"
+  tags: install
+
+- name: Install desktop applications (openSUSE)
+  become: true
+  ansible.builtin.zypper:
+    name: "{{ desktop_packages | reject('false') }}"
+    state: present
+    disable_recommends: false
+  when: ansible_facts["distribution"] == "openSUSE Tumbleweed"
   tags: install
 
 - name: Install and set up KeePassXC

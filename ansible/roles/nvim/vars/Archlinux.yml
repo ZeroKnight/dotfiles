@@ -1,0 +1,10 @@
+nvim_build_deps:
+  - base-devel
+  - ccache
+  - cmake
+  - curl
+  - ninja
+  - unzip
+
+nvim_treesitter_pkgs:
+  - tree-sitter-cli

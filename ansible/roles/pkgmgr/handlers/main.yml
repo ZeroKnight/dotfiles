@@ -1,11 +1,10 @@
 # vim: ft=yaml.ansible
 
-- name: Refresh repositories (Suse)
+- name: Refresh repositories (Arch)
   become: true
-  community.general.zypper_repository:
-    repo: "*"
-    runrefresh: true
-  when: ansible_facts["os_family"] == "Suse"
+  community.general.pacman:
+    update_cache: true
+  when: ansible_facts["os_family"] == "Archlinux"
   listen: refresh repositories
 
 - name: Refresh repositories (Debian)
@@ -13,4 +12,12 @@
   ansible.builtin.apt:
     update_cache: true
   when: ansible_facts["os_family"] == "Debian"
+  listen: refresh repositories
+
+- name: Refresh repositories (Suse)
+  become: true
+  community.general.zypper_repository:
+    repo: "*"
+    runrefresh: true
+  when: ansible_facts["os_family"] == "Suse"
   listen: refresh repositories
