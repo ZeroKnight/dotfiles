@@ -2,14 +2,14 @@
 
 - name: Ensure lazy data directory
   ansible.builtin.file:
-    path: "{{ lazy_path }}"
+    path: "{{ nvim_lazy_path }}"
     state: directory
     recurse: true
 
 # git module doesn't have a `--filter` option yet :(
 - name: Clone lazy.nvim
   ansible.builtin.git:
-    dest: "{{ lazy_path }}"
+    dest: "{{ nvim_lazy_path }}"
     repo: https://github.com/folke/lazy.nvim.git
     version: stable
     depth: 1

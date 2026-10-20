@@ -6,4 +6,4 @@ nvim_repo: https://github.com/neovim/neovim
 nvim_build:
   tag: nightly
   path: "{{ (src_dir, 'neovim') | path_join }}"
-lazy_path: "{{ (nvim_data, 'lazy', 'lazy.nvim') | path_join }}"
+nvim_lazy_path: "{{ (nvim_data, 'lazy', 'lazy.nvim') | path_join }}"
