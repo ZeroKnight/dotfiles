@@ -21,9 +21,3 @@
 - name: Bootstrap Lazy.nvim and install plugins
   ansible.builtin.include_tasks: plugins.yml
   tags: plugin
-
-- name: Set up plugin providers
-  ansible.builtin.include_tasks: providers.yml
-  tags:
-    - plugin
-    - provider

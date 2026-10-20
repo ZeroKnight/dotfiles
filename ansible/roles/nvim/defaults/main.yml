@@ -7,6 +7,3 @@ nvim_build:
   tag: nightly
   path: "{{ (src_dir, 'neovim') | path_join }}"
 lazy_path: "{{ (nvim_data, 'lazy', 'lazy.nvim') | path_join }}"
-provider:
-  python:
-    venv_root: "{{ (nvim_data, 'pynvim-venvs') | path_join }}"
