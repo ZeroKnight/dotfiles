@@ -26,6 +26,6 @@ set -gx EDITOR $VISUAL
 set -g vim_flavor $VISUAL
 
 set -gx PAGER less
-set -gx LESS -iMRS
+set -gx LESS -qiMRS --no-vbell
 
 command -q waterfox; and set -gx BROWSER waterfox
