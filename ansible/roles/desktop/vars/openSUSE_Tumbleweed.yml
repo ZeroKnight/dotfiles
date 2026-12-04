@@ -2,6 +2,7 @@ desktop_packages:
   - kitty
   - kitty-shell-integration
   - kitty-terminfo
+  - ksshaskpass6
   - firefox
   - speedcrunch
   - vlc

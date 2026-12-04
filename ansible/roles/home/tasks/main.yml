@@ -64,6 +64,8 @@
         file_type: file
         recurse: true
         hidden: true
+        # NOTE: If all files in a given directory end up excluded, that
+        # directory will not be created in the later task
         excludes:
           - '*~'
           - '*.zwc'
@@ -87,6 +89,8 @@
 
     - name: Create links to individual dotfiles
       vars:
+        # NOTE: This secondary exclude prevents linking while allowing
+        # its parent directory to be created in the previous task
         reject_patterns:
           - \.gitkeep
       ansible.builtin.file:

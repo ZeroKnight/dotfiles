@@ -1,0 +1,22 @@
+# vim: ft=yaml.ansible
+
+- name: Install ksshaskpass
+  become: true
+  vars:
+    tumbleweed: "{{ ansible_facts['distribution'] == 'openSUSE Tumbleweed' }}"
+  ansible.builtin.package:
+    name: "ksshaskpass{{ tumbleweed | ternary('6', '') }}"
+    state: present
+  tags: install
+
+- name: Copy 50-askpass.conf to environment.d
+  vars:
+    askpass_bin: /usr/bin/ksshaskpass
+  ansible.builtin.template:
+    src: environment.d/50-askpass.conf.j2
+    dest: "{{ (config_dir, 'environment.d/50-askpass.conf') | path_join }}"
+    owner: "{{ user_id }}"
+    group: "{{ user_gid }}"
+    mode: "0644"
+  notify: user daemon reload
+  tags: dotfiles

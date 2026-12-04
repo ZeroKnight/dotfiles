@@ -23,12 +23,18 @@
 
 - name: Install desktop applications (openSUSE)
   become: true
-  ansible.builtin.zypper:
+  community.general.zypper:
     name: "{{ desktop_packages | reject('false') }}"
     state: present
     disable_recommends: false
   when: ansible_facts["distribution"] == "openSUSE Tumbleweed"
   tags: install
+
+- name: Install and set up SSH askpass utility
+  ansible.builtin.import_tasks:
+    file: askpass.yml
+  tags:
+    - ssh
 
 - name: Install and set up KeePassXC
   ansible.builtin.import_role:
