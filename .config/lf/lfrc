@@ -16,7 +16,6 @@ set incsearch true
 set incfilter true
 set wrapscan true
 
-set dircache true
 set dirfirst true
 set sortby natural
 
@@ -25,7 +24,7 @@ set wrapscroll false
 
 set tabstop 4
 set drawbox false
-set roundbox true
+set borderstyle roundbox
 set ratios 1:2:3
 set truncatechar '…'
 set truncatepct 90
@@ -58,10 +57,6 @@ cmd z-jump ${{
 map Z push :z-jump<space>-I<space>
 map zb push :z-jump<space>-b<space>
 map zz push :z-jump<space>
-
-cmd on-select &{{
-    lf -remote "send $id set statfmt \"$(eza -ld --color=always "$f")\""
-}}
 
 cmd tar ${{
     set -f
