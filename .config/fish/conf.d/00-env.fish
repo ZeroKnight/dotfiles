@@ -6,12 +6,13 @@
 if not set -q __zero_env_set_universal
     set -U tokyonight_variant storm
 
-    fish_add_path --universal $HOME/.local/bin
     set -Ux CDPATH $HOME/Projects $HOME/dotfiles
     set -Ux BROWSER firefox
 
     set -U __zero_env_set_universal true
 end
+
+fish_add_path --universal $HOME/.local/bin
 
 # Some systems exclude sbin from non-root accounts and that harms
 # discoverability in completion et al.
