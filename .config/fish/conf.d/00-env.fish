@@ -6,7 +6,7 @@
 if not set -q __zero_env_set_universal
     set -U tokyonight_variant storm
 
-    set -Ux CDPATH $HOME/Projects $HOME/dotfiles
+    set -Ux CDPATH . $HOME $HOME/Projects $HOME/dotfiles
     set -Ux BROWSER firefox
 
     set -U __zero_env_set_universal true
